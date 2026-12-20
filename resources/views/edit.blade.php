@@ -6,17 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Edit Catatan</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-[#f6f5f0] px-4 py-8 text-[#1f2421] antialiased">
-    <div class="mx-auto max-w-2xl">
+<body class="min-h-screen bg-[#f6f5f0] py-8 text-[#1f2421] antialiased">
+    <div class="w-full px-[40px]">
         <!-- Header -->
         <header class="mb-7 flex items-center justify-between gap-4 border-b border-[#e6e4dc] pb-4">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight">Edit Catatan</h1>
                 <p class="text-sm text-[#68706a]">Perbarui judul, kategori, atau isi catatan yang sudah ada.</p>
             </div>
-            <a href="#"
+            <a href="{{ route('article.index') }}"
                 class="rounded-full border border-[#dcd9ce] bg-white px-4 py-2 text-sm font-medium text-[#1f2421] transition hover:bg-[#efede6]">
                 ← Kembali
             </a>

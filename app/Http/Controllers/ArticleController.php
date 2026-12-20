@@ -30,7 +30,9 @@ class ArticleController extends Controller
         ];
 
         return view('index', [
-            "articles" => $articles
+            "articles" => $articles 
+            // Laravel akan otomatis mengubah string "articles" yang ada di sisi kiri ini menjadi variabel $articles saat file Blade dirender.
+            // Datanya diambil dari $articles yang ada di sisi kanan
         ]);
     }
 
@@ -65,7 +67,9 @@ class ArticleController extends Controller
     public function edit(string $id)
     {
         //
-        return view('edit');
+        return view('edit', [
+            'id' => $id
+        ]);
     }
 
     /**
