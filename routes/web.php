@@ -6,6 +6,7 @@ use App\Http\Controllers\ArticleController;
 Route::prefix('article')->group(function () {
     Route::get('/', [ArticleController::class, 'index'])->name('article.index');
     Route::get('/create', [ArticleController::class, 'create'])->name('article.create');
+    Route::post('/store', [ArticleController::class, 'store'])->name('article.store');
     Route::get('/edit/{id}', [ArticleController::class, 'edit'])->name('article.edit');
 });
 
