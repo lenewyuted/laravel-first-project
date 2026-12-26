@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\ArticleDetail;
 
 class Article extends Model
 {
@@ -13,4 +14,9 @@ class Article extends Model
         "date",
         "description"
     ];
+
+    public function detail()
+    {
+        return $this->hasOne(ArticleDetail::class, 'article_id', 'id');
+    }
 }
