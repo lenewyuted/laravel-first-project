@@ -56,7 +56,7 @@ class ArticleController extends Controller
         $input = $request->all();
         Article::create($input);
 
-        return redirect()->route('article.create')->with("message", "Berhasil menyimpan simpan");
+        return redirect()->route('article.create')->with("message", "Berhasil menyimpan data");
 
         // $label = $request->input("label");
         // $date = $request->input("date");
@@ -84,8 +84,11 @@ class ArticleController extends Controller
     public function edit(string $id)
     {
         //
+        $article = Article::find($id);
+        //$article = Article::where('id', $id)->first();
+
         return view('edit', [
-            'id' => $id
+            'article' => $article
         ]);
     }
 
@@ -95,6 +98,10 @@ class ArticleController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $inputData = $request->except(['_token', '_method']);
+        Article::where('id', $id)->update($inputData);
+
+        return redirect()->route('article.edit', ['id' => $id])->with("message", "Berhasil memperbarui data");
     }
 
     /**
