@@ -24,6 +24,12 @@
             </div>
         </header>
 
+        @if (session()->has('message'))
+            <div class="alert alert-success">
+                {{ session()->get('message') }}
+            </div>
+        @endif
+
         <main class="grid grid-cols-1 gap-5 md:grid-cols-3">
             @forelse ($articles as $article)
                 <article
@@ -45,11 +51,20 @@
                         </p>
                     </div>
 
-                    <div class="mt-5 border-t border-[#f0eee6] pt-4 text-right">
+                    <div class="mt-5 flex items-center justify-end gap-2 border-t border-[#f0eee6] pt-4">
                         <a href="{{ route('article.edit', ['id' => $article->id]) }}"
                             class="inline-block rounded-full bg-[#2f5d50] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#254b40]">
                             Edit
                         </a>
+                        <form action="{{ route('article.destroy', ['id' => $article->id]) }}" method="post"
+                            onclick="return confirm('Apakah Yakin Ingin Menghapus')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                class="cursor-pointer rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-red-700">
+                                Delete
+                            </button>
+                        </form>
                     </div>
                 </article>
             @empty
