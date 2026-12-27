@@ -109,6 +109,8 @@ class ArticleController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        Article::find($id)->delete();
+
+        return redirect()->route('article.index', ['id' => $id])->with("message", "Berhasil menghapus data");
     }
 }
