@@ -25,7 +25,8 @@
         </header>
 
         @if (session()->has('message'))
-            <div class="alert alert-success">
+            <div role="alert"
+                class="mb-7 rounded-lg border border-[#1c5243] bg-[#eaffe5] px-5 py-2 text-center text-sm font-medium text-[#1c5243]}">
                 {{ session()->get('message') }}
             </div>
         @endif
@@ -56,9 +57,7 @@
                             class="inline-block rounded-full bg-[#2f5d50] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#254b40]">
                             Edit
                         </a>
-                        <form 
-                            action="{{ route('article.destroy', ['id' => $article->id]) }}" 
-                            method="POST"
+                        <form action="{{ route('article.destroy', ['id' => $article->id]) }}" method="POST"
                             onclick="return confirm('Apakah yakin ingin menghapus data?')">
                             @csrf
                             @method('DELETE')
@@ -71,7 +70,7 @@
                 </article>
             @empty
                 <div
-                    class="col-span-full rounded-2xl border border-[#e6e4dc] bg-white p-8 text-center text-sm text-[#68706a] font-semibold">
+                    class="col-span-full rounded-2xl border border-[#e6e4dc] bg-white p-8 text-center text-sm text-[#68706a] font-semibold px-[40px]">
                     Belum ada catatan yang tersimpan.
                 </div>
             @endforelse

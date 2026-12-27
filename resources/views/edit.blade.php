@@ -26,7 +26,8 @@
         </header>
 
         @if (session()->has('message'))
-            <div class="alert alert-success">
+            <div role="alert"
+                class="mb-7 rounded-lg border border-[#1c5243] bg-[#eaffe5] px-5 py-2 text-center text-sm font-medium text-[#1c5243]}">
                 {{ session()->get('message') }}
             </div>
         @endif
