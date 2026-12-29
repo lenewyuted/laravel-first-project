@@ -15,6 +15,7 @@ Route::prefix('article')->name('article.')->group(function () {
 
 Route::prefix('relation')->name('relation.')->group(function () {
     Route::get('/one-to-one', [RelationDemoController::class, 'oneToOne'])->name('one-to-one');
+    Route::get('/one-to-many', [RelationDemoController::class, 'oneToMany'])->name('one-to-many');
 });
 
 // Route::get('/article', [ArticleController::class, 'index'])->name('article.index');
