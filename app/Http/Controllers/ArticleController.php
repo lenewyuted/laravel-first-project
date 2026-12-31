@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreArticleRequest;
+use App\Http\Requests\UpdateArticleRequest;
 
 class ArticleController extends Controller
 {
@@ -32,7 +34,7 @@ class ArticleController extends Controller
 
         $articles = Article::all();
 
-        return view('index', [
+        return view('article.index', [
             "articles" => $articles
             // Laravel akan otomatis mengubah string "articles" yang ada di sisi kiri ini menjadi variabel $articles saat file Blade dirender.
             // Datanya diambil dari $articles yang ada di sisi kanan
@@ -45,16 +47,15 @@ class ArticleController extends Controller
     public function create()
     {
         //
-        return view('create');
+        return view('article.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreArticleRequest $request)
     {
-        $input = $request->all();
-        Article::create($input);
+        Article::create($request->validated());
 
         return redirect()->route('article.index')->with("message", "Berhasil menyimpan data");
 
@@ -87,7 +88,7 @@ class ArticleController extends Controller
         $article = Article::find($id);
         //$article = Article::where('id', $id)->first();
 
-        return view('edit', [
+        return view('article.edit', [
             'article' => $article
         ]);
     }
@@ -95,10 +96,10 @@ class ArticleController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateArticleRequest $request, string $id)
     {
         //
-        $inputData = $request->except(['_token', '_method']);
+        $inputData = $request->validated();
         Article::where('id', $id)->update($inputData);
 
         return redirect()->route('article.index', ['id' => $id])->with("message", "Berhasil memperbarui data");
