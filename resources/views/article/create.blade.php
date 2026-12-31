@@ -45,7 +45,7 @@
                     <input id="title" name="title" type="text" value="{{ old('title') }}"
                         placeholder="Contoh: Catatan Router & Controller Laravel"
                         class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm text-[#1f2421] placeholder-[#98a09a] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15"
-                        required />
+                         />
                     @error('title')
                         <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p>
                     @enderror
@@ -57,6 +57,7 @@
                     </label>
                     <select id="label" name="label"
                         class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm text-[#1f2421] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15">
+                        <option value="">Pilih Kategori</option>
                         <option value="Belajar" @selected(old('label') === 'Belajar')>Belajar</option>
                         <option value="Desain" @selected(old('label') === 'Desain')>Desain</option>
                         <option value="Catatan" @selected(old('label') === 'Catatan')>Catatan</option>
@@ -73,7 +74,7 @@
                     <input id="date" name="date" type="date" value="{{ old('date') }}"
                         placeholder="Contoh: Catatan Router & Controller Laravel"
                         class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm text-[#1f2421] placeholder-[#98a09a] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15"
-                        required />
+                         />
                     @error('date')
                         <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p>
                     @enderror
@@ -85,7 +86,7 @@
                     </label>
                     <textarea id="description" name="description" rows="6" placeholder="Tulis isi catatan di sini..."
                         class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm leading-relaxed text-[#1f2421] placeholder-[#98a09a] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15"
-                        required>{{ old('description') }}</textarea>
+                        >{{ old('description') }}</textarea>
                     @error('description')
                         <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p>
                     @enderror
