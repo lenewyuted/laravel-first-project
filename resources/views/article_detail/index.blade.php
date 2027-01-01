@@ -80,15 +80,11 @@
                             </td>
                             <td class="px-5 py-3.5 text-center whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5">
-                                    <a href="#"
-                                        class="rounded-md border border-[#e6e4dc] bg-white px-2.5 py-1 text-xs font-medium text-[#1f2421] transition hover:bg-[#f0eee6]">
-                                        Detail
-                                    </a>
-                                    <a href="#"
+                                    <a href="{{  route('article-detail.edit', $detail->id)  }}"
                                         class="rounded-md border border-[#cbd5d1] bg-[#e6efec] px-2.5 py-1 text-xs font-medium text-[#2f5d50] transition hover:bg-[#d5e4df]">
                                         Edit
                                     </a>
-                                    <form action="#" method="POST" class="inline"
+                                    <form action="{{  route('article-detail.destroy', $detail->id)  }}" method="POST" class="inline"
                                         onsubmit="return confirm('Yakin ingin menghapus data detail ini?')">
                                         @csrf
                                         @method('DELETE')

@@ -6,6 +6,7 @@ use App\Models\ArticleDetail;
 use App\Models\Article;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreArticleDetailRequest;
+use App\Http\Requests\UpdateArticleDetailRequest;
 
 class ArticleDetailController extends Controller
 {
@@ -26,9 +27,9 @@ class ArticleDetailController extends Controller
      */
     public function create()
     {
-        $articles = Article::all();
+        $details = Article::all();
         return view('article_detail.create', [
-            'articles' => $articles,
+            'details' => $details,
         ]);
     }
 
@@ -39,7 +40,7 @@ class ArticleDetailController extends Controller
     {
         ArticleDetail::create($request->validated());
 
-        return redirect()->route('article_detail.index')->with('message', "Berhasil menambahkan detail artikel");
+        return redirect()->route('article-detail.index')->with('message', "Berhasil menambahkan detail artikel");
     }
 
     /**
@@ -55,15 +56,22 @@ class ArticleDetailController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $detail = ArticleDetail::find($id);
+
+        return view('article_detail.edit', [
+            'detail' => $detail,
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateArticleDetailRequest $request, string $id)
     {
-        //
+        $validatedRequest = $request->validated();
+        ArticleDetail::where('id', $id)->update($validatedRequest);
+
+        return redirect()->route('article-detail.index')->with('message', "Berhasil mengubah detail artikel");
     }
 
     /**
@@ -71,6 +79,8 @@ class ArticleDetailController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        ArticleDetail::find($id)->delete();
+
+        return redirect()->route('article-detail.index')->with('message', "Berhasil mengubah detail artikel");
     }
 }

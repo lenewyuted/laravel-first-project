@@ -19,7 +19,7 @@
                     Isi informasi detail untuk dihubungkan ke artikel (<code>article_details</code>).
                 </p>
             </div>
-            <a href="#"
+            <a href="{{  route('article-detail.index')  }}"
                 class="rounded-full border border-[#e6e4dc] bg-white px-4 py-2 text-sm font-medium text-[#1f2421] transition hover:bg-[#faf9f5]">
                 &larr; Kembali ke Daftar
             </a>
@@ -111,7 +111,7 @@
 
                 {{-- Tombol Aksi --}}
                 <div class="flex items-center justify-end gap-3 border-t border-[#f0eee6] pt-5">
-                    <a href="#"
+                    <a href="{{  route('article-detail.index')  }}"
                         class="rounded-xl border border-[#e6e4dc] bg-white px-4 py-2.5 text-sm font-medium text-[#68706a] transition hover:bg-[#faf9f5] hover:text-[#1f2421]">
                         Batal
                     </a>

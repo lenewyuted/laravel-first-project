@@ -23,12 +23,10 @@ class StoreArticleDetailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'article_id' => ['required', 'integer'],
+            'article_id' => ['required', 'integer', 'unique:article_details,article_id,' . $this->route('article_detail')],
             'reading_time_minutes' => ['required', 'integer'],
             'views_count' => ['required', 'integer'],
-            'source_url' => ['required', 'text'],
+            'source_url' => ['required', 'string'],
         ];
     }
-
-
 }
