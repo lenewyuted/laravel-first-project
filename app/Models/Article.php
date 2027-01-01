@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\ArticleDetail;
+use App\Models\Comment;
 
 class Article extends Model
 {

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ArticleTagController;
+use App\Http\Controllers\ArticleDetailController;
 use App\Http\Controllers\RelationDemoController;
 
 Route::prefix('article')->name('article.')->group(function () {
@@ -31,6 +32,16 @@ Route::prefix('article-tag')->name('article-tag.')->group(function () {
 Route::prefix('relation')->name('relation.')->group(function () {
     Route::get('/one-to-one', [RelationDemoController::class, 'oneToOne'])->name('one-to-one');
     Route::get('/one-to-many', [RelationDemoController::class, 'oneToMany'])->name('one-to-many');
+});
+
+
+Route::prefix('article-detail')->name('article-detail.')->group(function () {
+    Route::get('/', [ArticleDetailController::class, 'index'])->name('index');
+    Route::get('/create', [ArticleDetailController::class, 'create'])->name('create');
+    Route::post('/store', [ArticleDetailController::class, 'store'])->name('store');
+    Route::get('/edit/{id}', [ArticleDetailController::class, 'edit'])->name('edit');
+    Route::put('/update/{id}', [ArticleDetailController::class, 'update'])->name('update');
+    Route::delete('/delete/{id}', [ArticleDetailController::class, 'destroy'])->name('destroy');
 });
 
 // Route::get('/article', [ArticleController::class, 'index'])->name('article.index');

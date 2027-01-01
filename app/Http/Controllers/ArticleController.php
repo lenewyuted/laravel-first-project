@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreArticleRequest;
+use App\Http\Requests\UpdateArticleRequest;
 
 class ArticleController extends Controller
 {
@@ -51,12 +53,11 @@ class ArticleController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreArticleRequest $request)
     {
-        $input = $request->all();
-        Article::create($input);
+        Article::create($request->validated());
 
-        return redirect()->route('article.create')->with("message", "Berhasil menyimpan simpan");
+        return redirect()->route('article.index')->with("message", "Berhasil menyimpan data");
 
         // $label = $request->input("label");
         // $date = $request->input("date");
@@ -84,17 +85,24 @@ class ArticleController extends Controller
     public function edit(string $id)
     {
         //
+        $article = Article::find($id);
+        //$article = Article::where('id', $id)->first();
+
         return view('article.edit', [
-            'id' => $id
+            'article' => $article
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateArticleRequest $request, string $id)
     {
         //
+        $inputData = $request->validated();
+        Article::where('id', $id)->update($inputData);
+
+        return redirect()->route('article.index', ['id' => $id])->with("message", "Berhasil memperbarui data");
     }
 
     /**
@@ -102,8 +110,8 @@ class ArticleController extends Controller
      */
     public function destroy(string $id)
     {
-        Article::where('id', '=', $id)->delete();
-        // Article::find($id)->delete();
-        return redirect()->route('article.index')->with("message", "Berhasil Menghapus Artikel");
+        Article::find($id)->delete();
+
+        return redirect()->route('article.index', ['id' => $id])->with("message", "Berhasil menghapus data");
     }
 }

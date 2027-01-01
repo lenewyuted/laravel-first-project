@@ -25,38 +25,61 @@
             </div>
         </header>
 
+        @if (session()->has('message'))
+            <div role="alert"
+                class="mb-7 rounded-lg border border-[#1c5243] bg-[#eaffe5] px-5 py-2 text-center text-sm font-medium text-[#1c5243]}">
+                {{ session()->get('message') }}
+            </div>
+        @endif
+
         <!-- Form Card -->
         <main class="rounded-2xl border border-[#e6e4dc] bg-white p-6 shadow-sm sm:p-7">
-            <form action="#" method="POST" class="space-y-5">
+            <form action="{{ route('article.update', ['id' => $article->id]) }}" method="POST" class="space-y-5">
+                @csrf
+                @method('PUT')
+
                 <div>
                     <label for="title" class="mb-1.5 block text-sm font-semibold text-[#1f2421]">
                         Judul
                     </label>
-                    <input id="title" name="title" type="text" value="Alur Request di Laravel"
+                    <input id="title" name="title" type="text" value="{{ $article->title }}"
                         placeholder="Masukkan judul catatan"
                         class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm text-[#1f2421] placeholder-[#98a09a] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15"
                         required />
                 </div>
 
                 <div>
-                    <label for="tag" class="mb-1.5 block text-sm font-semibold text-[#1f2421]">
+                    <label for="label" class="mb-1.5 block text-sm font-semibold text-[#1f2421]">
                         Kategori
                     </label>
-                    <select id="tag" name="tag"
+                    <select id="label" name="label"
                         class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm text-[#1f2421] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15">
-                        <option value="Belajar" selected>Belajar</option>
-                        <option value="Desain">Desain</option>
-                        <option value="Catatan">Catatan</option>
+                        <option value="Belajar" @selected($article->label == 'Belajar')>Belajar</option>
+                        <option value="Desain" @selected($article->label == 'Desain')>Desain</option>
+                        <option value="Catatan" @selected($article->label == 'Belajar')>Catatan</option>
                     </select>
                 </div>
 
                 <div>
-                    <label for="body" class="mb-1.5 block text-sm font-semibold text-[#1f2421]">
+                    <label for="date" class="mb-1.5 block text-sm font-semibold text-[#1f2421]">
+                        Tanggal
+                    </label>
+                    <input id="date" name="date" type="date" value="{{ $article->date }}"
+                        placeholder="Contoh: Catatan Router & Controller Laravel"
+                        class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm text-[#1f2421] placeholder-[#98a09a] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15"
+                         />
+                    @error('date')
+                        <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="description" class="mb-1.5 block text-sm font-semibold text-[#1f2421]">
                         Isi Catatan
                     </label>
-                    <textarea id="body" name="body" rows="6" placeholder="Tulis isi catatan di sini..."
+                    <textarea id="description" name="description" rows="6" placeholder="Tulis isi catatan di sini..."
                         class="w-full rounded-xl border border-[#dcd9ce] bg-[#faf9f6] px-4 py-2.5 text-sm leading-relaxed text-[#1f2421] placeholder-[#98a09a] outline-none transition focus:border-[#2f5d50] focus:bg-white focus:ring-2 focus:ring-[#2f5d50]/15"
-                        required>Dari URL di browser masuk ke web.php, diarahkan ke Controller, mengambil data lewat Model, lalu tampil lewat Blade.</textarea>
+                        required>{{ $article->description }}</textarea>
                 </div>
 
                 <div class="pt-2 text-right">

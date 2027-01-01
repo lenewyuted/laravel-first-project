@@ -38,7 +38,8 @@
             <div class="mb-4">
                 <h2 class="text-xl font-bold tracking-tight">1. Arah <code>hasMany</code>: Article &rarr; comments</h2>
                 <p class="text-sm text-[#68706a]">
-                    Satu artikel memiliki banyak komentar melalui <code>$article-&gt;comments</code> dengan eager loading
+                    Satu artikel memiliki banyak komentar melalui <code>$article-&gt;comments</code> dengan eager
+                    loading
                     <code>Article::with(['comments'])-&gt;get()</code>.
                 </p>
             </div>
@@ -101,7 +102,8 @@
 
             <div class="overflow-x-auto rounded-2xl border border-[#e6e4dc] bg-white shadow-sm">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-[#e6e4dc] bg-[#faf9f5] text-xs uppercase tracking-wide text-[#68706a]">
+                    <thead
+                        class="border-b border-[#e6e4dc] bg-[#faf9f5] text-xs uppercase tracking-wide text-[#68706a]">
                         <tr>
                             <th class="px-5 py-3">ID</th>
                             <th class="px-5 py-3">article_id (FK)</th>

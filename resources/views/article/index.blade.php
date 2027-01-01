@@ -25,7 +25,8 @@
         </header>
 
         @if (session()->has('message'))
-            <div class="alert alert-success">
+            <div role="alert"
+                class="mb-7 rounded-lg border border-[#1c5243] bg-[#eaffe5] px-5 py-2 text-center text-sm font-medium text-[#1c5243]}">
                 {{ session()->get('message') }}
             </div>
         @endif
@@ -51,17 +52,17 @@
                         </p>
                     </div>
 
-                    <div class="mt-5 flex items-center justify-end gap-2 border-t border-[#f0eee6] pt-4">
+                    <div class="mt-5 border-t border-[#f0eee6] pt-4 flex items-center justify-end gap-2">
                         <a href="{{ route('article.edit', ['id' => $article->id]) }}"
                             class="inline-block rounded-full bg-[#2f5d50] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#254b40]">
                             Edit
                         </a>
-                        <form action="{{ route('article.destroy', ['id' => $article->id]) }}" method="post"
-                            onclick="return confirm('Apakah Yakin Ingin Menghapus')">
+                        <form action="{{ route('article.destroy', ['id' => $article->id]) }}" method="POST"
+                            onclick="return confirm('Apakah yakin ingin menghapus data?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit"
-                                class="cursor-pointer rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-red-700">
+                                class="inline-block cursor-pointer rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-red-700">
                                 Delete
                             </button>
                         </form>
@@ -69,7 +70,7 @@
                 </article>
             @empty
                 <div
-                    class="col-span-full rounded-2xl border border-[#e6e4dc] bg-white p-8 text-center text-sm text-[#68706a]">
+                    class="col-span-full rounded-2xl border border-[#e6e4dc] bg-white p-8 text-center text-sm text-[#68706a] font-semibold px-[40px]">
                     Belum ada catatan yang tersimpan.
                 </div>
             @endforelse
