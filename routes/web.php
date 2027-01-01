@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ArticleTagController;
 use App\Http\Controllers\RelationDemoController;
 
 Route::prefix('article')->name('article.')->group(function () {
@@ -11,6 +12,20 @@ Route::prefix('article')->name('article.')->group(function () {
     Route::get('/edit/{id}', [ArticleController::class, 'edit'])->name('edit');
     Route::put('/update/{id}', [ArticleController::class, 'update'])->name('update');
     Route::delete('/delete/{id}', [ArticleController::class, 'destroy'])->name('destroy');
+});
+
+Route::prefix('article-tag')->name('article-tag.')->group(function () {
+    Route::get('/', [ArticleTagController::class, 'index'])->name('index');
+    Route::get('/create', [ArticleTagController::class, 'create'])->name('create');
+    Route::post('/store', [ArticleTagController::class, 'store'])->name('store');
+    Route::get('/show/{id}', [ArticleTagController::class, 'show'])->name('show');
+    Route::get('/edit/{id}', [ArticleTagController::class, 'edit'])->name('edit');
+    Route::put('/update/{id}', [ArticleTagController::class, 'update'])->name('update');
+    Route::delete('/delete/{id}', [ArticleTagController::class, 'destroy'])->name('destroy');
+
+    Route::get('/tags', [ArticleTagController::class, 'tags'])->name('tags');
+    Route::post('/tags', [ArticleTagController::class, 'storeTag'])->name('tags.store');
+    Route::delete('/tags/{id}', [ArticleTagController::class, 'destroyTag'])->name('tags.destroy');
 });
 
 Route::prefix('relation')->name('relation.')->group(function () {

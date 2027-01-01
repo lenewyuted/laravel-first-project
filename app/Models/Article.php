@@ -24,4 +24,9 @@ class Article extends Model
     {
         return $this->hasMany(Comment::class, 'article_id', 'id');
     }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class, 'article_tag', 'article_id', 'tag_id')->withTimestamps();
+    }
 }
